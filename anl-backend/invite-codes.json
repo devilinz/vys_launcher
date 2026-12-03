@@ -1,5 +1,3 @@
 [
-  { "code": "INVITE-ALPHA-001", "label": "Test player Alpha", "active": true, "maxUses": 1, "uses": 0 },
-  { "code": "INVITE-BETA-002", "label": "Test player Beta", "active": true, "maxUses": 1, "uses": 0 },
-  { "code": "INVITE-DEMO-999", "label": "Demo multi-use", "active": true, "maxUses": 10, "uses": 1 }
+  { "code": "INVITE-EXEMPLO-0001", "label": "exemplo — gere codigos reais apenas no servidor (/opt/anl/invite-codes.json)", "active": true, "maxUses": 1, "uses": 0 }
 ]
