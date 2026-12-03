@@ -44,7 +44,7 @@ if %errorlevel%==0 ( echo PASS: /health returned ok:true & set /a PASS+=1 ) else
 REM ---- T4: backend /session + /key flow ----
 echo.
 echo [T4] anl-backend /session + /key flow...
-powershell -NoProfile -Command "& { $b=(@{invite='INVITE-DEMO-999';username='TestUser';launcherVersion='1.0.0'}|ConvertTo-Json -Compress); $sess=Invoke-RestMethod 'http://localhost:3000/session' -Method POST -Body $b -ContentType 'application/json'; $url='http://localhost:3000/key?session='+$sess.sessionId+'&keyToken='+$sess.keyToken; $key=Invoke-RestMethod $url; if($key.alg -eq 'AES-256-GCM' -and $key.key.Length -eq 64){Write-Host 'PASS: session+key flow OK';exit 0}else{Write-Host 'FAIL: unexpected key response';exit 1} }"
+powershell -NoProfile -Command "& { $b=(@{invite='INVITE-EXEMPLO-0001';username='TestUser';launcherVersion='1.0.0'}|ConvertTo-Json -Compress); $sess=Invoke-RestMethod 'http://localhost:3000/session' -Method POST -Body $b -ContentType 'application/json'; $url='http://localhost:3000/key?session='+$sess.sessionId+'&keyToken='+$sess.keyToken; $key=Invoke-RestMethod $url; if($key.alg -eq 'AES-256-GCM' -and $key.key.Length -eq 64){Write-Host 'PASS: session+key flow OK';exit 0}else{Write-Host 'FAIL: unexpected key response';exit 1} }"
 if %errorlevel%==0 ( set /a PASS+=1 ) else ( set /a FAIL+=1 )
 
 REM Kill backend

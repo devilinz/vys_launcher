@@ -81,7 +81,7 @@ No `anl-launcher.properties` (ao lado do `ANL Launcher.exe`):
 backend.url=http://SEU_IP:8080
 mc.server=sp-22.magnohost.com.br:25584
 ```
-Abra o launcher, use um convite válido (ex.: `INVITE-ALPHA-001`) + seu nome, e clique JOGAR.
+Abra o launcher, use um convite válido (ex.: `INVITE-EXEMPLO-0001`) + seu nome, e clique JOGAR.
 
 > Pré-requisito do jogador (por enquanto): ter **Minecraft 1.21.1 + Fabric** instalados.
 
