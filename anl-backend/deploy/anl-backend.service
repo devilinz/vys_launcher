@@ -1,0 +1,18 @@
+[Unit]
+Description=ANL Backend (invite auth + per-session key delivery)
+After=network.target
+
+[Service]
+Type=simple
+User=anl
+WorkingDirectory=/opt/anl
+EnvironmentFile=/opt/anl/anl-backend.env
+ExecStart=/usr/bin/java -jar /opt/anl/anl-backend.jar
+Restart=on-failure
+RestartSec=3
+# harden a little
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

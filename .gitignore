@@ -1,0 +1,21 @@
+# build artifacts
+build/
+dist/
+bin/
+.gradle/
+**/classes/
+**/asm-extract/
+**/jp-input/
+**/devlibs/
+node_modules/
+*.class
+
+# secrets / packed blobs (never commit)
+*.key
+*.anlpack
+anl-backend.env
+_secrets*
+
+# os
+Thumbs.db
+.DS_Store

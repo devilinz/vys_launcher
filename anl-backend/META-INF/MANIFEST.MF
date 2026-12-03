@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Premain-Class: dev.anl.bootstrap.BootstrapAgent
+Agent-Class: dev.anl.bootstrap.BootstrapAgent
+Can-Retransform-Classes: true
+Can-Redefine-Classes: true
+Created-By: 21.0.11 (Oracle Corporation)
+

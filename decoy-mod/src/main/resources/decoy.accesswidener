@@ -1,0 +1,7 @@
+accessWidener	v2	named
+
+# Mirrors the real mod's AW style (a vanilla field widened for a client renderer/mixin to read).
+# LivingEntity.jumping is a real private field; widening it lets the client mixin read it as proof
+# the accessWidener was applied by the bootstrapper early enough. If it was NOT applied, the mixin
+# that reads it fails to load and you get a clear error — the pass/fail signal we want.
+accessible field net/minecraft/world/entity/LivingEntity jumping Z

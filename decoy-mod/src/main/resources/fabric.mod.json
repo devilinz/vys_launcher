@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "decoy",
+  "version": "${version}",
+  "name": "Decoy",
+  "description": "Content-free structural stand-in for bootstrapper testing. Mirrors the real mod's shape (mixins, accessWidener, GeckoLib dependency, large assets), nothing else.",
+  "authors": ["decoy"],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.decoy.DecoyMod"],
+    "client": ["com.example.decoy.DecoyModClient"]
+  },
+  "mixins": ["decoy.mixins.json"],
+  "accessWidener": "decoy.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "geckolib": "*"
+  }
+}

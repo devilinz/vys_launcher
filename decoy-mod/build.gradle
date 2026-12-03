@@ -1,0 +1,87 @@
+// Decoy mod build — mirrors the real mod's Loom/dependency/mixin setup (SPEC.md §3) so the
+// bootstrapper is tested against a structurally identical, content-free mod.
+
+plugins {
+    id 'fabric-loom' version '1.10-SNAPSHOT'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+base { archivesName = project.mod_id }
+
+repositories {
+    maven {
+        name = "GeckoLib"
+        url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+        content { includeGroup "software.bernie.geckolib" }
+    }
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/decoy.accesswidener")
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
+}
+
+// Match the real profile's forced Mixin runtime (keeps dev-runtime behaviour identical).
+configurations.matching { it.name == 'runtimeClasspath' }.configureEach {
+    resolutionStrategy {
+        force 'net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7'
+        force 'io.github.llamalad7:mixinextras-fabric:0.5.5'
+        force 'org.ow2.asm:asm:9.10.1'
+        force 'org.ow2.asm:asm-analysis:9.10.1'
+        force 'org.ow2.asm:asm-commons:9.10.1'
+        force 'org.ow2.asm:asm-tree:9.10.1'
+        force 'org.ow2.asm:asm-util:9.10.1'
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filteringCharset "UTF-8"
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Bulk the built jar up to ~35 MB of dummy assets, so the bootstrapper exercises large in-RAM
+// loading like the real mod (which is mostly big animation JSON / textures / sounds, NOT classes).
+// Pure build-output padding: nothing in source control, no real content. Tune with -PdecoyPadMB.
+def decoyPadMB = (project.findProperty('decoyPadMB') ?: '35') as Integer
+tasks.named('processResources').configure {
+    doLast {
+        def assetDir = new File(sourceSets.main.output.resourcesDir, "assets/decoy/padding")
+        assetDir.mkdirs()
+        def rnd = new java.util.Random(1234) // deterministic, so builds are reproducible
+        // Write a handful of chunky files that resemble big animation JSON blobs by extension.
+        int files = 7
+        long perFile = (decoyPadMB * 1024L * 1024L) / files
+        (1..files).each { i ->
+            def f = new File(assetDir, "big_anim_${i}.animation.json")
+            f.withOutputStream { os ->
+                byte[] buf = new byte[1 << 16]
+                long written = 0
+                // Make it look like text (compresses a bit, like real JSON) rather than pure noise.
+                while (written < perFile) {
+                    for (int k = 0; k < buf.length; k++) buf[k] = (byte) (32 + rnd.nextInt(90))
+                    int n = (int) Math.min(buf.length, perFile - written)
+                    os.write(buf, 0, n); written += n
+                }
+            }
+        }
+        logger.lifecycle("decoy: generated ~${decoyPadMB} MB of dummy assets in ${assetDir}")
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
